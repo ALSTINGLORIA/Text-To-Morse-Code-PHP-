@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Morse Code Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Text to Morse Code Converter</h2>
+        <textarea id="inputText" rows="4" placeholder="Enter text here..."></textarea><br>
+        <label>
+            <input type="radio" name="conversionType" value="textToMorse" checked> Text to Morse
+        </label>
+        <label>
+            <input type="radio" name="conversionType" value="morseToText"> Morse to Text
+        </label><br>
+        <button onclick="convert()">Convert</button>
+        
+        <div class="result">
+            <h4>Converted Result:</h4>
+            <p id="outputResult"></p>
+        </div>
+    </div>
+
+    <script>
+        function convert() {
+            var inputText = document.getElementById('inputText').value;
+            var conversionType = document.querySelector('input[name="conversionType"]:checked').value;
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'server.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    document.getElementById('outputResult').textContent = xhr.responseText;
+                }
+            };
+            xhr.send('inputText=' + encodeURIComponent(inputText) + '&conversionType=' + encodeURIComponent(conversionType));
+        }
+    </script>
+</body>
+</html>
